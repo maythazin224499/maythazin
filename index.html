@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 English - Unit 8: Little Friends Can Be Great Friends</title>
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+            --success: #2ECC71;
+            --error: #E74C3C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #A8EDEA 0%, #FED6E3 100%);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #FF5722;
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px #FFE0B2;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #009688;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .banner {
+            text-align: center;
+            background: #FFF9C4;
+            padding: 15px;
+            border-radius: 15px;
+            border: 3px dashed #FFD54F;
+            margin-bottom: 25px;
+        }
+
+        .banner p {
+            margin: 5px 0;
+            font-size: 1.1em;
+            color: #E65100;
+        }
+
+        .main-image-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-image {
+            width: 100%;
+            max-width: 650px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 5px solid #FF8A65;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .main-image:hover {
+            transform: scale(1.02);
+        }
+
+        .section-card {
+            background: #F0F4C3;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 3px solid #DCE775;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: #2E7D32;
+            border-bottom: 3px solid #AED581;
+            padding-bottom: 8px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .animal-card {
+            background: white;
+            padding: 20px 15px;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid #4ECDC4;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+            border-color: #FF6B6B;
+        }
+
+        .animal-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #FFE66D;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .animal-card:hover img {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .animal-card h3 {
+            margin: 12px 0 6px 0;
+            color: var(--dark);
+        }
+
+        .badge {
+            background-color: #FF8A65;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.88em;
+            display: inline-block;
+            margin-top: 4px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+        }
+
+        .story-box {
+            background: #FFFFFF;
+            padding: 20px;
+            border-radius: 15px;
+            line-height: 1.8;
+            font-size: 1.05em;
+            border-left: 6px solid #81C784;
+        }
+
+        .story-box ol {
+            padding-left: 20px;
+        }
+
+        .story-box li {
+            margin-bottom: 10px;
+        }
+
+        .quiz-item {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 12px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        input[type="text"] {
+            padding: 8px 12px;
+            border: 2px solid #CBD5E0;
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            transition: 0.3s;
+            width: 150px;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--secondary);
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: #F1F8E9;
+            border: 1px solid #C8E6C9;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .options label:hover {
+            background: #E8F5E9;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .feedback {
+            margin-top: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .correct {
+            color: var(--success);
+        }
+
+        .incorrect {
+            color: var(--error);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255,107,107,0.6);
+        }
+
+        .score-board {
+            display: none;
+            text-align: center;
+            background: #E8F5E9;
+            border: 3px dashed var(--success);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.4em;
+            color: #2E7D32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎈 Grade 7 English - Unit 8 🎈</h1>
+    <div class="subtitle">Lesson 1: Little Friends Can Be Great Friends</div>
+
+    <div class="banner">
+        <p>🌟 <strong>Main Objectives:</strong> Identifying the main points of a story & Using linking words 🌟</p>
+    </div>
+
+    <!-- Main Picture Header -->
+    <div class="main-image-container">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&auto=format&fit=crop" alt="Beautiful Forest Habitat" class="main-image">
+    </div>
+
+    <!-- Section 1: Vocabulary -->
+    <div class="section-card">
+        <h2 class="section-title">🐶 1. Vocabulary: Animals & Character Traits</h2>
+        <div class="animal-grid">
+            <div class="animal-card">
+                <!-- ပြင်ဆင်ထားသော Tortoise Image URL -->
+                <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=400&auto=format&fit=crop" alt="Tortoise">
+                <h3>Tortoise</h3>
+                <span class="badge">moves slowly</span>
+            </div>
+            <div class="animal-card">
+                <img src="https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?w=400&auto=format&fit=crop" alt="Crow">
+                <h3>Crow</h3>
+                <span class="badge">caws loudly</span>
+            </div>
+            <div class="animal-card">
+                <img src="https://images.unsplash.com/photo-1484406566174-9da000fda645?w=400&auto=format&fit=crop" alt="Deer">
+                <h3>Deer</h3>
+                <span class="badge">runs quickly</span>
+            </div>
+            <div class="animal-card">
+                <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=400&auto=format&fit=crop" alt="Mouse">
+                <h3>Mouse</h3>
+                <span class="badge">gnaws things</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Story Summary -->
+    <div class="section-card" style="background: #E0F7FA; border-color: #80DEEA;">
+        <h2 class="section-title" style="color: #00838F;">📖 2. Story Summary</h2>
+        <div class="story-box">
+            <p><strong>The Story of the Four Friends:</strong></p>
+            <ol>
+                <li><strong>Once upon a time</strong>, four friends — a crow, a mouse, a deer, and a tortoise — lived happily together in a forest.</li>
+                <li><strong>One day</strong>, the tortoise was trapped in a hunter's net while searching for food.</li>
+                <li><strong>Then</strong>, the crow, deer, and mouse worked together to rescue their friend.</li>
+                <li><strong>Next</strong>, the deer pretended to be dead to distract the hunter, and the crow chased the hunter away.</li>
+                <li><strong>After that</strong>, the sharp-toothed mouse gnawed (chewed) through the net to free the tortoise.</li>
+                <li><strong>Finally</strong>, all four friends escaped safely and proved that even little friends can be great friends!</li>
+            </ol>
+        </div>
+    </div>
+
+    <form id="quizForm">
+        <!-- Section 3: Fill in the Blanks -->
+        <div class="section-card" style="background: #FFF3E0; border-color: #FFCC80;">
+            <h2 class="section-title" style="color: #E65100;">✏️ 3. Complete the Sentences</h2>
+            
+            <div class="quiz-item">
+                1. The story is about four friends: a <input type="text" id="blank1" autocomplete="off">, a mouse, a deer and a tortoise.
+                <div id="fb-blank1" class="feedback"></div>
+            </div>
+            <div class="quiz-item">
+                2. The <input type="text" id="blank2" autocomplete="off"> was trapped in a hunter's net.
+                <div id="fb-blank2" class="feedback"></div>
+            </div>
+            <div class="quiz-item">
+                3. The <input type="text" id="blank3" autocomplete="off"> had a good idea to save their friend.
+                <div id="fb-blank3" class="feedback"></div>
+            </div>
+            <div class="quiz-item">
+                4. The <input type="text" id="blank4" autocomplete="off"> pretended to be dead.
+                <div id="fb-blank4" class="feedback"></div>
+            </div>
+            <div class="quiz-item">
+                5. The crow chased the <input type="text" id="blank5" autocomplete="off"> away.
+                <div id="fb-blank5" class="feedback"></div>
+            </div>
+            <div class="quiz-item">
+                6. The mouse bit the <input type="text" id="blank6" autocomplete="off"> to free his friend.
+                <div id="fb-blank6" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Section 4: Multiple Choice Assessment -->
+        <div class="section-card" style="background: #F3E5F5; border-color: #E1BEE7;">
+            <h2 class="section-title" style="color: #4A148C;">❓ 4. Multiple Choice Assessment</h2>
+
+            <div class="quiz-item">
+                <p><strong>1. The four friends lived __________.</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="mcq1" value="a"> (a) in a forest</label>
+                    <label><input type="radio" name="mcq1" value="b"> (b) in a zoo</label>
+                    <label><input type="radio" name="mcq1" value="c"> (c) on a farm</label>
+                </div>
+                <div id="fb-mcq1" class="feedback"></div>
+            </div>
+
+            <div class="quiz-item">
+                <p><strong>2. The crow, the deer and the mouse were __________.</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="mcq2" value="a"> (a) searching for food</label>
+                    <label><input type="radio" name="mcq2" value="b"> (b) waiting for the tortoise</label>
+                    <label><input type="radio" name="mcq2" value="c"> (c) playing under a tree</label>
+                </div>
+                <div id="fb-mcq2" class="feedback"></div>
+            </div>
+
+            <div class="quiz-item">
+                <p><strong>3. Suddenly, the crow, the deer and the mouse __________.</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="mcq3" value="a"> (a) saw a trap</label>
+                    <label><input type="radio" name="mcq3" value="b"> (b) saw a hunter</label>
+                    <label><input type="radio" name="mcq3" value="c"> (c) heard a scream</label>
+                </div>
+                <div id="fb-mcq3" class="feedback"></div>
+            </div>
+
+            <div class="quiz-item">
+                <p><strong>4. The mouse gnawed the net to __________ the tortoise.</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="mcq4" value="a"> (a) free</label>
+                    <label><input type="radio" name="mcq4" value="b"> (b) trap</label>
+                    <label><input type="radio" name="mcq4" value="c"> (c) chase</label>
+                </div>
+                <div id="fb-mcq4" class="feedback"></div>
+            </div>
+
+            <div class="quiz-item">
+                <p><strong>5. The hunter was __________ that the tortoise was missing.</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="mcq5" value="a"> (a) angry</label>
+                    <label><input type="radio" name="mcq5" value="b"> (b) shocked</label>
+                    <label><input type="radio" name="mcq5" value="c"> (c) sorry</label>
+                </div>
+                <div id="fb-mcq5" class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" class="btn-submit" onclick="checkAnswers()">Confirm & Check Answers 🎯</button>
+        </div>
+    </form>
+
+    <div id="scoreBoard" class="score-board"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        let score = 0;
+        const totalQuestions = 11;
+
+        const blankAnswers = {
+            blank1: "crow",
+            blank2: "tortoise",
+            blank3: "crow",
+            blank4: "deer",
+            blank5: "hunter",
+            blank6: "net"
+        };
+
+        const mcqAnswers = {
+            mcq1: "a",
+            mcq2: "b",
+            mcq3: "c",
+            mcq4: "a",
+            mcq5: "b"
+        };
+
+        for (let key in blankAnswers) {
+            let inputVal = document.getElementById(key).value.trim().toLowerCase();
+            let fb = document.getElementById("fb-" + key);
+            fb.style.display = "block";
+
+            if (inputVal === blankAnswers[key]) {
+                fb.className = "feedback correct";
+                fb.innerText = "✔ Correct!";
+                score++;
+            } else {
+                fb.className = "feedback incorrect";
+                fb.innerText = "✖ Incorrect! Correct answer: " + blankAnswers[key];
+            }
+        }
+
+        for (let key in mcqAnswers) {
+            let selected = document.querySelector(`input[name="${key}"]:checked`);
+            let fb = document.getElementById("fb-" + key);
+            fb.style.display = "block";
+
+            if (selected) {
+                if (selected.value === mcqAnswers[key]) {
+                    fb.className = "feedback correct";
+                    fb.innerText = "✔ Correct!";
+                    score++;
+                } else {
+                    fb.className = "feedback incorrect";
+                    fb.innerText = "✖ Incorrect! Correct option: (" + mcqAnswers[key] + ")";
+                }
+            } else {
+                fb.className = "feedback incorrect";
+                fb.innerText = "⚠️ Not answered! Correct option: (" + mcqAnswers[key] + ")";
+            }
+        }
+
+        let scoreBoard = document.getElementById("scoreBoard");
+        scoreBoard.style.display = "block";
+        scoreBoard.innerHTML = `🎉 Great Job! Your Score: ${score} / ${totalQuestions} 🎉`;
+        scoreBoard.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+  </html>
+  
